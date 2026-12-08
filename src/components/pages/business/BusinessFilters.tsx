@@ -67,7 +67,7 @@ export default function BusinessFilters({ className }: { className?: string }) {
   }, [searchParams]);
 
   return (
-    <Card className={`${className ?? ''} rounded-2xl border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-24`}>
+    <Card className={`${className ?? ''} rounded-2xl border-[#e7dfd2] bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-24`}>
       <CardHeader className="pb-3">
         <CardTitle>{t('filterBusinesses')}</CardTitle>
       </CardHeader>
@@ -77,11 +77,11 @@ export default function BusinessFilters({ className }: { className?: string }) {
             {t('businessName')}
           </Label>
           <div className="relative">
-            <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+            <Search className="absolute start-2 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input
               id="name"
               placeholder={t('searchByName')}
-              className="pl-8"
+              className="ps-8"
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
@@ -112,11 +112,11 @@ export default function BusinessFilters({ className }: { className?: string }) {
             {t('websiteOrInstagram')}
           </Label>
           <div className="relative">
-            <Globe className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+            <Globe className="absolute start-2 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input
               id="websiteOrInstagram"
               placeholder={t('websiteOrInstagramPlaceholder')}
-              className="pl-8"
+              className="ps-8"
               value={websiteOrInstagram}
               onChange={(e) => setWebsiteOrInstagram(e.target.value)}
             />

@@ -35,13 +35,13 @@ export default function BusinessDetail() {
   return (
     <>
       {/* Header Section */}
-      <Card className="overflow-hidden rounded-3xl border-slate-200 shadow-sm dark:border-slate-800">
-        <CardContent className="p-6 sm:p-8">
+      <Card className="overflow-hidden rounded-3xl border-[#e7dfd2] shadow-sm dark:border-slate-800">
+        <CardContent className="p-6 sm:p-9">
           <div className="pt-4">
             <div className="flex flex-col md:flex-row justify-between items-start gap-6">
               <div className="flex gap-4">
                 {/* Business Logo */}
-                <div className="relative mt-2 size-28 shrink-0 overflow-hidden rounded-2xl bg-slate-100 ring-1 ring-slate-200 dark:ring-slate-700">
+                <div className="relative mt-2 size-28 shrink-0 overflow-hidden rounded-2xl bg-[#f7f3ea] ring-1 ring-[#e7dfd2] dark:ring-slate-700">
                   <Image
                     src={business.logo || '/placeholder.svg?height=80&width=80'}
                     alt={business.name}
@@ -51,10 +51,10 @@ export default function BusinessDetail() {
                   />
                 </div>
                 <div className="space-y-4">
-                  <h1 className="text-3xl font-bold">{business.name}</h1>
+                  <h1 className="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">{business.name}</h1>
                   <div className="flex items-center gap-2">
                     <div className="flex items-center">
-                      <Star className="w-6 h-6 text-primary fill-primary" />
+                      <Star className="w-6 h-6 fill-[#ff775e] text-[#ff775e]" />
                       <span className="text-2xl font-bold ml-2">
                         {business.score?.toFixed(1)}
                       </span>
@@ -74,7 +74,7 @@ export default function BusinessDetail() {
                 </div>
               </div>
               <div className="flex flex-col w-full md:w-fit gap-3">
-                <Button asChild className="w-full" size="lg">
+                <Button asChild className="w-full rounded-full" size="lg">
                   <Link href={PATHS.REVIEWS.WRITE(business.id)}>
                     {t('writeReview')}
                   </Link>
@@ -116,7 +116,7 @@ export default function BusinessDetail() {
       <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
         {/* Sidebar */}
         <div className="flex flex-col gap-4">
-          <Card className="rounded-2xl border-slate-200 shadow-sm dark:border-slate-800">
+          <Card className="rounded-2xl border-[#e7dfd2] shadow-sm dark:border-slate-800">
             <CardHeader>
               <CardTitle>{t('ratingDistribution')}</CardTitle>
             </CardHeader>

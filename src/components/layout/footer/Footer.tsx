@@ -10,7 +10,7 @@ export const Footer = () => {
   const t = useTranslations('Footer');
 
   return (
-    <footer className="bg-background border-t">
+    <footer className="border-t border-[#e7dfd2] bg-[#f7f3ea] dark:bg-[#111a28]">
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* About Section */}

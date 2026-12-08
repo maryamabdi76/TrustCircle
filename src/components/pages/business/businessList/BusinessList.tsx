@@ -51,7 +51,7 @@ export default function BusinessList({ className }: { className?: string }) {
 
     if (businesses.length === 0) {
       return (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center dark:border-slate-700 dark:bg-slate-900">
+        <div className="rounded-2xl border border-dashed border-[#d9cdbb] bg-white px-6 py-16 text-center dark:border-slate-700 dark:bg-slate-900">
           <p className="text-lg mb-4">{t('noBusinessesFound')}</p>
           <Button onClick={handleAddBusiness}>
             <Plus className="mr-2 h-4 w-4" />

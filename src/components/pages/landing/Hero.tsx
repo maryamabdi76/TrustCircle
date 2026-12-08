@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowRight, Search, ShieldCheck, Star } from 'lucide-react';
+import { ArrowDownLeft, ArrowRight, Search, ShieldCheck, Star } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -25,59 +25,85 @@ export const Hero = () => {
     router.push(`${PATHS.BUSINESSES.ROOT}${params.size ? `?${params}` : ''}`);
   };
 
+  const isPersian = locale === 'fa';
+
   return (
-    <section className="relative overflow-hidden bg-[#f7f8f6] dark:bg-slate-950">
-      <div className="mx-auto grid min-h-[620px] max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1fr_0.95fr] lg:px-12 lg:py-24">
+    <section className="relative overflow-hidden bg-[#182436] text-[#fffaf2]">
+      <div className="pointer-events-none absolute -end-24 -top-32 h-[28rem] w-[28rem] rounded-full border border-white/10" />
+      <div className="pointer-events-none absolute -end-8 -top-16 h-[24rem] w-[24rem] rounded-full border border-white/10" />
+      <div className="mx-auto grid min-h-[650px] max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:px-12 lg:py-20">
         <div className="relative z-10 max-w-2xl">
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/80 px-3.5 py-2 text-sm font-medium text-emerald-800 shadow-sm dark:border-emerald-900 dark:bg-slate-900 dark:text-emerald-300">
-            <ShieldCheck className="h-4 w-4" />
-            <span>{locale === 'fa' ? 'خرید مطمئن‌تر با تجربه‌های واقعی' : 'Real experiences. Better decisions.'}</span>
+          <div className="mb-7 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#ffad91]">
+            <span className="h-2 w-2 rounded-full bg-[#ff775e]" />
+            {isPersian ? 'خرید با دید باز' : 'A little more certainty'}
           </div>
-          <h1 className="max-w-xl text-4xl font-semibold leading-[1.12] tracking-tight text-slate-950 dark:text-white sm:text-5xl lg:text-6xl">
+          <h1 className="max-w-[680px] text-[clamp(3rem,7vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.055em]">
             {t('hero.title')}
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600 dark:text-slate-300 sm:text-xl">
+          <p className="mt-7 max-w-xl text-lg leading-8 text-[#d3d9df] sm:text-xl">
             {t('hero.subtitle')}
           </p>
-          <form onSubmit={search} className="mt-9 flex max-w-xl gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-lg shadow-slate-900/5 dark:border-slate-700 dark:bg-slate-900">
+          <form onSubmit={search} className="mt-9 flex max-w-xl gap-2 rounded-xl bg-[#fffaf2] p-2 text-[#182436] shadow-2xl shadow-black/20">
             <div className="relative min-w-0 flex-1">
-              <Search className="absolute start-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+              <Search className="absolute start-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[#718093]" />
               <Input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder={locale === 'fa' ? 'نام فروشگاه یا برند را جستجو کنید' : 'Search a store or brand'}
-                aria-label={locale === 'fa' ? 'جستجوی فروشگاه' : 'Search stores'}
-                className="h-12 border-0 bg-transparent ps-11 shadow-none focus-visible:ring-0"
+                placeholder={isPersian ? 'نام فروشگاه یا برند' : 'Search a store or brand'}
+                aria-label={isPersian ? 'جستجوی فروشگاه' : 'Search stores'}
+                className="h-12 border-0 bg-transparent ps-11 text-[#182436] shadow-none placeholder:text-[#718093] focus-visible:ring-0"
               />
             </div>
-            <Button className="h-12 rounded-xl px-5" type="submit">
-              {locale === 'fa' ? 'جستجو' : 'Search'}
+            <Button className="h-12 rounded-lg bg-[#ff775e] px-5 text-[#182436] hover:bg-[#ff927b]" type="submit">
+              {isPersian ? 'جستجو' : 'Search'}
               <ArrowRight className="ms-2 h-4 w-4" />
             </Button>
           </form>
-          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-500 dark:text-slate-400">
-            <span className="flex items-center gap-2"><Star className="h-4 w-4 fill-amber-400 text-amber-400" />{locale === 'fa' ? 'نظرهای واقعی خریداران' : 'Reviews from real shoppers'}</span>
-            <Link href={PATHS.BUSINESSES.ROOT} className="font-semibold text-slate-800 underline decoration-slate-300 underline-offset-4 hover:text-emerald-700 dark:text-slate-200">
-              {locale === 'fa' ? 'دیدن همه کسب‌وکارها' : 'Explore businesses'}
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-[#d3d9df]">
+            <span className="flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-[#ffad91]" />
+              {isPersian ? 'تجربه‌های خریداران را بخوانید' : 'Learn from other shoppers'}
+            </span>
+            <Link href={PATHS.BUSINESSES.ROOT} className="font-semibold text-white underline decoration-[#ff775e] underline-offset-4 hover:text-[#ffad91]">
+              {isPersian ? 'مرور کسب‌وکارها' : 'Browse businesses'}
             </Link>
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[560px]">
-          <div className="absolute -inset-5 rounded-[2.5rem] bg-emerald-100/70 blur-2xl dark:bg-emerald-950/40" />
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/70 bg-white p-2 shadow-2xl shadow-slate-900/15 dark:border-slate-700 dark:bg-slate-900">
-            <div className="relative aspect-[1.12/1] overflow-hidden rounded-[1.55rem] bg-slate-100">
-              <Image src="/images/Landing.webp" alt="A shopper discovering trusted businesses" fill priority sizes="(max-width: 1024px) 90vw, 520px" className="object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent" />
-              <div className="absolute bottom-5 start-5 text-white">
-                <p className="text-sm font-medium text-white/80">{locale === 'fa' ? 'جامعه‌ای برای خرید آگاهانه' : 'A community for confident shopping'}</p>
-                <p className="mt-1 text-2xl font-semibold">{locale === 'fa' ? 'اعتماد، از تجربه شروع می‌شود' : 'Trust starts with experience'}</p>
+        <div className="relative mx-auto w-full max-w-[500px] lg:me-0">
+          <div className="absolute -inset-4 rotate-[-4deg] rounded-[2rem] bg-[#ff775e]" />
+          <div className="relative aspect-[0.84/1] overflow-hidden rounded-[1.5rem] bg-[#d9d4c9]">
+            <Image
+              src="/images/bag-1.jpg"
+              alt={isPersian ? 'کیف خرید در فروشگاه' : 'A shopping bag from a local store'}
+              fill
+              priority
+              sizes="(max-width: 1024px) 90vw, 460px"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#101927]/75 via-transparent to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-5 p-6 sm:p-8">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#ffad91]">
+                  {isPersian ? 'قبل از خرید' : 'Before you buy'}
+                </p>
+                <p className="mt-2 max-w-xs text-2xl font-semibold leading-tight text-white sm:text-3xl">
+                  {isPersian ? 'تجربه دیگران را با خود همراه کنید.' : 'Take someone else’s experience with you.'}
+                </p>
               </div>
+              <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#fffaf2] text-[#182436] sm:flex">
+                <Star className="h-5 w-5 fill-[#ff775e] text-[#ff775e]" />
+              </span>
             </div>
           </div>
-          <div className="absolute -bottom-5 -start-5 flex items-center gap-3 rounded-2xl border border-slate-100 bg-white px-4 py-3 shadow-xl dark:border-slate-700 dark:bg-slate-900 sm:start-auto sm:-end-5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"><ShieldCheck className="h-5 w-5" /></span>
-            <span><span className="block text-sm font-semibold text-slate-900 dark:text-white">{locale === 'fa' ? 'انتخاب با اطمینان' : 'Shop with confidence'}</span><span className="block text-xs text-slate-500">{locale === 'fa' ? 'بر پایه تجربه خریداران' : 'Powered by shopper stories'}</span></span>
+          <div className="absolute -bottom-5 -start-5 flex items-center gap-3 rounded-xl bg-[#fffaf2] px-4 py-3 text-[#182436] shadow-xl sm:-start-10">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#ff775e]/15 text-[#c74f3c]">
+              <ArrowDownLeft className="h-5 w-5" />
+            </span>
+            <span>
+              <span className="block text-sm font-semibold">{isPersian ? 'از تجربه شروع کنید' : 'Start with real stories'}</span>
+              <span className="block text-xs text-[#718093]">{isPersian ? 'جستجو، مقایسه، انتخاب' : 'Search · compare · decide'}</span>
+            </span>
           </div>
         </div>
       </div>

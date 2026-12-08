@@ -40,15 +40,15 @@ export const Navbar = () => {
   };
 
   return (
-    <nav className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/90">
+    <nav className="fixed inset-x-0 top-0 z-50 border-b border-[#e7dfd2]/80 bg-[#f7f3ea]/90 backdrop-blur-xl dark:border-slate-800 dark:bg-[#111a28]/90">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 sm:px-8 lg:px-12">
         <Link href={PATHS.LANDING.ROOT} className="flex items-center gap-2">
           <Logo
             width={36}
             height={36}
-            fill={theme === 'dark' ? '#fff' : '#000'}
+            fill={theme === 'dark' ? '#fff' : '#182436'}
           />
-          <span className="text-xl font-semibold tracking-tight text-slate-950 dark:text-white">
+          <span className="text-xl font-semibold tracking-tight text-[#182436] dark:text-white">
             {t('title')}
           </span>
         </Link>
@@ -57,14 +57,14 @@ export const Navbar = () => {
           <Button
             variant="ghost"
             asChild
-            className="hidden px-3 text-slate-600 hover:text-emerald-700 dark:text-slate-300 md:inline-flex"
+            className="hidden px-3 text-slate-600 hover:text-[#c74f3c] dark:text-slate-300 md:inline-flex"
           >
             <Link href={PATHS.BUSINESSES.ROOT}>{t('businesses')}</Link>
           </Button>
           <Button
             variant="ghost"
             asChild
-            className="hidden px-3 text-slate-600 hover:text-emerald-700 dark:text-slate-300 md:inline-flex"
+            className="hidden px-3 text-slate-600 hover:text-[#c74f3c] dark:text-slate-300 md:inline-flex"
           >
             <Link href={PATHS.REVIEWS.WRITE('new')}>{t('writeReview')}</Link>
           </Button>

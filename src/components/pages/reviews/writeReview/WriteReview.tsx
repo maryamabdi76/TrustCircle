@@ -50,7 +50,7 @@ export default function WriteReview() {
   if (sessionStatus === 'loading' || isLoading) return <WriteReviewSkeleton />;
 
   return (
-    <div className="min-h-[75vh] bg-[#f7f8f6] px-4 py-10 dark:bg-slate-950 md:px-8 md:py-14">
+    <div className="min-h-[75vh] bg-[#f7f3ea] px-4 py-10 dark:bg-[#111a28] md:px-8 md:py-14">
       <div className="mx-auto max-w-3xl space-y-6">
         {business ? (
           <BusinessPreview business={business} />

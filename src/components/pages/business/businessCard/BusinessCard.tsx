@@ -24,7 +24,7 @@ export default function BusinessCard({ business }: { business: IBusiness }) {
   );
 
   return (
-    <Card className="group overflow-hidden rounded-2xl border-slate-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
+    <Card className="group overflow-hidden rounded-2xl border-[#e7dfd2] bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ffad91] hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
       <CardContent className="p-5">
         <div className="flex gap-4">
           {/* Business Logo */}

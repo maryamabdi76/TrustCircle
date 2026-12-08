@@ -31,28 +31,30 @@
   },
   "LandingPage": {
     "hero": {
-      "title": "Build Trust with Authentic Shop Reviews",
-      "subtitle": "TrustCircle empowers shoppers with genuine reviews and helps businesses build credibility.",
+      "title": "Good choices start with honest experiences.",
+      "subtitle": "Explore real shopper reviews, compare businesses, and decide with a little more confidence.",
       "cta": "Get Started"
     },
     "features": {
-      "title": "Key Features",
+      "title": "A clearer picture before you choose.",
       "authenticReviews": {
-        "title": "Authentic Reviews",
-        "description": "Real feedback from verified customers"
+        "title": "Useful, first-hand reviews",
+        "description": "Read customer experiences that help you understand the service behind the storefront."
       },
       "shopRatings": {
-        "title": "Shop Ratings",
-        "description": "Comprehensive ratings for informed decisions"
+        "title": "Ratings with context",
+        "description": "See how customers rate a business and explore the reviews behind its overall score."
       },
       "communityFeedback": {
-        "title": "Community Feedback",
-        "description": "Engage with a community of shoppers"
+        "title": "A community built on experience",
+        "description": "Share your experience to help the next person make a more informed choice."
       },
       "enhanceShopping": {
-        "title": "Enhance Shopping Experience",
-        "description": "Make better choices with trusted insights"
-      }
+        "title": "Discover businesses with confidence",
+        "description": "Search the directory and compare businesses before you make a decision."
+      },
+      "eyebrow": "How TrustCircle helps",
+      "intro": "A good review gives you the details that matter: what worked, what did not, and what to expect from a business."
     },
     "testimonials": {
       "title": "What Our Users Say",
@@ -73,9 +75,9 @@
       }
     },
     "cta": {
-      "title": "Ready to Join TrustCircle?",
-      "subtitle": "Start reviewing and discovering trustworthy shops today!",
-      "button": "Join TrustCircle"
+      "title": "Know a business worth sharing?",
+      "subtitle": "Find a business in the directory or add your own experience to the conversation.",
+      "button": "Explore businesses"
     },
     "benefits": {
       "title": "Benefits for Everyone",

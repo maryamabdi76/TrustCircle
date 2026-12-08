@@ -2,7 +2,7 @@ import BusinessDetail from '@/components/pages/business/businessDetail/BusinessD
 
 export default function BusinessPage() {
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
       <BusinessDetail />
     </div>
   );
