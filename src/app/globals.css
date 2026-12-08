@@ -140,3 +140,47 @@
 }
 
 .dark body { background: #111a28; }
+
+@keyframes trust-orbit-a {
+  from { transform: rotateX(68deg) rotateZ(0deg); }
+  to { transform: rotateX(68deg) rotateZ(360deg); }
+}
+
+@keyframes trust-orbit-b {
+  from { transform: rotateX(58deg) rotateY(18deg) rotateZ(360deg); }
+  to { transform: rotateX(58deg) rotateY(18deg) rotateZ(0deg); }
+}
+
+@keyframes trust-float-a {
+  0%, 100% { transform: translate3d(0, 0, 24px) rotate(-3deg); }
+  50% { transform: translate3d(0, -13px, 42px) rotate(0deg); }
+}
+
+@keyframes trust-float-b {
+  0%, 100% { transform: translate3d(0, 0, 36px) rotate(3deg); }
+  50% { transform: translate3d(0, 12px, 18px) rotate(0deg); }
+}
+
+@keyframes trust-float-c {
+  0%, 100% { transform: translate3d(0, 0, 16px) rotate(2deg); }
+  50% { transform: translate3d(0, -10px, 34px) rotate(-2deg); }
+}
+
+@keyframes trust-core-glow {
+  0%, 100% { transform: translateZ(42px) scale(1); box-shadow: 0 20px 70px rgba(0,0,0,.3), 0 0 24px rgba(255,119,94,.12); }
+  50% { transform: translateZ(58px) scale(1.045); box-shadow: 0 24px 80px rgba(0,0,0,.32), 0 0 48px rgba(255,119,94,.32); }
+}
+
+.trust-orbit { transform-style: preserve-3d; }
+.trust-orbit-one { animation: trust-orbit-a 28s linear infinite; }
+.trust-orbit-two { animation: trust-orbit-b 36s linear infinite; }
+.trust-float { transform-style: preserve-3d; }
+.trust-float-a { animation: trust-float-a 6s ease-in-out infinite; }
+.trust-float-b { animation: trust-float-b 7s ease-in-out infinite; }
+.trust-float-c { animation: trust-float-c 6.5s ease-in-out infinite; }
+.trust-float-d { animation: trust-float-b 8s ease-in-out infinite reverse; }
+.trust-core { animation: trust-core-glow 5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .trust-orbit, .trust-float, .trust-core { animation: none !important; }
+}

@@ -1,8 +1,7 @@
 'use client';
 
-import { ArrowDownLeft, ArrowRight, Search, ShieldCheck, Star } from 'lucide-react';
+import { ArrowDownLeft, ArrowRight, BadgeCheck, Heart, MessageCircle, Search, ShieldCheck, Sparkles, Star } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -70,40 +69,34 @@ export const Hero = () => {
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[500px] lg:me-0">
-          <div className="absolute -inset-4 rotate-[-4deg] rounded-[2rem] bg-[#ff775e]" />
-          <div className="relative aspect-[0.84/1] overflow-hidden rounded-[1.5rem] bg-[#d9d4c9]">
-            <Image
-              src="/images/bag-1.jpg"
-              alt={isPersian ? 'کیف خرید در فروشگاه' : 'A shopping bag from a local store'}
-              fill
-              priority
-              sizes="(max-width: 1024px) 90vw, 460px"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#101927]/75 via-transparent to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-5 p-6 sm:p-8">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#ffad91]">
-                  {isPersian ? 'قبل از خرید' : 'Before you buy'}
-                </p>
-                <p className="mt-2 max-w-xs text-2xl font-semibold leading-tight text-white sm:text-3xl">
-                  {isPersian ? 'تجربه دیگران را با خود همراه کنید.' : 'Take someone else’s experience with you.'}
-                </p>
-              </div>
-              <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#fffaf2] text-[#182436] sm:flex">
-                <Star className="h-5 w-5 fill-[#ff775e] text-[#ff775e]" />
-              </span>
-            </div>
+        <div className="relative mx-auto aspect-square w-full max-w-[520px] [perspective:1100px] lg:me-0" aria-label={isPersian ? 'نمای سه‌بعدی متحرک TrustCircle' : 'Animated 3D illustration of TrustCircle'} role="img">
+          <div className="absolute inset-[8%] rounded-full bg-[#ff775e]/10 blur-3xl" />
+          <div className="trust-orbit trust-orbit-one absolute inset-[8%] rounded-full border border-white/15" />
+          <div className="trust-orbit trust-orbit-two absolute inset-[18%] rounded-full border border-dashed border-[#ffad91]/40" />
+          <div className="absolute inset-[24%] rounded-full border border-white/10 bg-[radial-gradient(circle_at_34%_28%,rgba(255,255,255,.16),rgba(255,255,255,.025)_40%,rgba(255,119,94,.12)_68%,rgba(20,32,49,.8))] shadow-[inset_-18px_-22px_60px_rgba(0,0,0,.3),0_0_90px_rgba(255,119,94,.18)] [transform:rotateX(8deg)]" />
+          <div className="trust-core absolute inset-0 m-auto flex h-28 w-28 items-center justify-center rounded-[2rem] border border-white/20 bg-white/10 text-[#ffad91] shadow-[0_20px_70px_rgba(0,0,0,.3)] backdrop-blur-xl sm:h-32 sm:w-32">
+            <ShieldCheck className="h-14 w-14 stroke-[1.25] sm:h-16 sm:w-16" />
+            <Sparkles className="absolute -end-3 -top-3 h-7 w-7 text-[#ff775e]" />
           </div>
-          <div className="absolute -bottom-5 -start-5 flex items-center gap-3 rounded-xl bg-[#fffaf2] px-4 py-3 text-[#182436] shadow-xl sm:-start-10">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#ff775e]/15 text-[#c74f3c]">
-              <ArrowDownLeft className="h-5 w-5" />
-            </span>
-            <span>
-              <span className="block text-sm font-semibold">{isPersian ? 'از تجربه شروع کنید' : 'Start with real stories'}</span>
-              <span className="block text-xs text-[#718093]">{isPersian ? 'جستجو، مقایسه، انتخاب' : 'Search · compare · decide'}</span>
-            </span>
+
+          <div className="trust-float trust-float-a absolute left-[4%] top-[23%] flex items-center gap-3 rounded-2xl border border-white/15 bg-[#fffaf2] px-4 py-3 text-[#182436] shadow-2xl shadow-black/25 sm:left-0 sm:px-5 sm:py-4">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ff775e]/15 text-[#c74f3c]"><Star className="h-5 w-5 fill-current" /></span>
+            <span><span className="block text-sm font-semibold">{isPersian ? 'کیفیت' : 'Quality'}</span><span className="block text-xs text-[#718093]">{isPersian ? 'تجربه واقعی' : 'Real experiences'}</span></span>
+          </div>
+          <div className="trust-float trust-float-b absolute right-[1%] top-[22%] flex items-center gap-3 rounded-2xl border border-white/15 bg-[#243349] px-4 py-3 text-white shadow-2xl shadow-black/25 sm:right-0 sm:px-5 sm:py-4">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#ffad91]"><BadgeCheck className="h-5 w-5" /></span>
+            <span><span className="block text-sm font-semibold">{isPersian ? 'خدمات' : 'Service'}</span><span className="block text-xs text-white/55">{isPersian ? 'آنچه اهمیت دارد' : 'The details that matter'}</span></span>
+          </div>
+          <div className="trust-float trust-float-c absolute bottom-[18%] left-[12%] flex items-center gap-3 rounded-2xl border border-white/15 bg-[#243349] px-4 py-3 text-white shadow-2xl shadow-black/25 sm:bottom-[15%] sm:left-[8%] sm:px-5 sm:py-4">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ff775e]/15 text-[#ffad91]"><MessageCircle className="h-5 w-5" /></span>
+            <span><span className="block text-sm font-semibold">{isPersian ? 'نظر خریداران' : 'Shopper notes'}</span><span className="block text-xs text-white/55">{isPersian ? 'دیدگاه‌های متنوع' : 'Different perspectives'}</span></span>
+          </div>
+          <div className="trust-float trust-float-d absolute bottom-[17%] right-[8%] flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-[#ff775e] text-[#182436] shadow-xl sm:bottom-[13%] sm:right-[6%] sm:h-16 sm:w-16">
+            <Heart className="h-6 w-6 fill-current" />
+          </div>
+          <div className="absolute bottom-[2%] end-[18%] flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-xs font-medium text-white/75 backdrop-blur-sm">
+            <ArrowDownLeft className="h-4 w-4 text-[#ffad91]" />
+            {isPersian ? 'جستجو · مقایسه · انتخاب' : 'Search · compare · decide'}
           </div>
         </div>
       </div>
