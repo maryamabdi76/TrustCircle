@@ -35,13 +35,13 @@ export default function BusinessDetail() {
   return (
     <>
       {/* Header Section */}
-      <Card>
-        <CardContent>
+      <Card className="overflow-hidden rounded-3xl border-slate-200 shadow-sm dark:border-slate-800">
+        <CardContent className="p-6 sm:p-8">
           <div className="pt-4">
             <div className="flex flex-col md:flex-row justify-between items-start gap-6">
               <div className="flex gap-4">
                 {/* Business Logo */}
-                <div className="relative size-28 mt-2 rounded-lg overflow-hidden bg-muted flex-shrink-0">
+                <div className="relative mt-2 size-28 shrink-0 overflow-hidden rounded-2xl bg-slate-100 ring-1 ring-slate-200 dark:ring-slate-700">
                   <Image
                     src={business.logo || '/placeholder.svg?height=80&width=80'}
                     alt={business.name}
@@ -113,10 +113,10 @@ export default function BusinessDetail() {
       </Card>
 
       {/* Main Content */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-4">
+      <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
         {/* Sidebar */}
         <div className="flex flex-col gap-4">
-          <Card>
+          <Card className="rounded-2xl border-slate-200 shadow-sm dark:border-slate-800">
             <CardHeader>
               <CardTitle>{t('ratingDistribution')}</CardTitle>
             </CardHeader>

@@ -24,11 +24,11 @@ export default function BusinessCard({ business }: { business: IBusiness }) {
   );
 
   return (
-    <Card className="overflow-hidden hover:shadow-md transition-shadow duration-300">
-      <CardContent className="p-6">
+    <Card className="group overflow-hidden rounded-2xl border-slate-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
+      <CardContent className="p-5">
         <div className="flex gap-4">
           {/* Business Logo */}
-          <div className="relative w-20 h-20 mt-2 rounded-lg overflow-hidden bg-muted flex-shrink-0">
+          <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-slate-100 ring-1 ring-slate-200 dark:ring-slate-700">
             <Image
               src={business.logo || '/placeholder.svg?height=80&width=80'}
               alt={business.name}
@@ -65,7 +65,7 @@ export default function BusinessCard({ business }: { business: IBusiness }) {
       </CardContent>
 
       {/* Footer Actions */}
-      <CardFooter className="p-4 pt-0">
+      <CardFooter className="border-t border-slate-100 p-4 pt-4 dark:border-slate-800">
         <div className="flex gap-2 w-full">
           <Button variant="outline" asChild className="w-full">
             <Link href={PATHS.BUSINESSES.DETAIL(business.id)}>

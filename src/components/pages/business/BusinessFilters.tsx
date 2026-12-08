@@ -67,8 +67,8 @@ export default function BusinessFilters({ className }: { className?: string }) {
   }, [searchParams]);
 
   return (
-    <Card className={className}>
-      <CardHeader>
+    <Card className={`${className ?? ''} rounded-2xl border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-24`}>
+      <CardHeader className="pb-3">
         <CardTitle>{t('filterBusinesses')}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">

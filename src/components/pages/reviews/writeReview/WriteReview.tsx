@@ -50,8 +50,8 @@ export default function WriteReview() {
   if (sessionStatus === 'loading' || isLoading) return <WriteReviewSkeleton />;
 
   return (
-    <div className="min-h-screen bg-background p-4 md:p-8">
-      <div className="max-w-3xl mx-auto space-y-6">
+    <div className="min-h-[75vh] bg-[#f7f8f6] px-4 py-10 dark:bg-slate-950 md:px-8 md:py-14">
+      <div className="mx-auto max-w-3xl space-y-6">
         {business ? (
           <BusinessPreview business={business} />
         ) : (
@@ -65,12 +65,12 @@ export default function WriteReview() {
           </div>
         )}
 
-        <Card className="overflow-hidden shadow-lg transition-shadow hover:shadow-xl">
-          <CardHeader className="bg-gradient-to-r from-primary/10 via-primary/5 to-transparent">
+        <Card className="overflow-hidden rounded-3xl border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <CardHeader className="border-b border-slate-100 bg-white px-6 py-6 dark:border-slate-800 dark:bg-slate-900 sm:px-8">
             <CardTitle className="text-2xl">{t('writeReview')}</CardTitle>
             <CardDescription>{t('shareYourExperience')}</CardDescription>
           </CardHeader>
-          <CardContent className="p-6">
+          <CardContent className="p-6 sm:p-8">
             <Form {...form}>
               <form onSubmit={handleSubmit} className="space-y-8">
                 {/* Star Rating Field */}

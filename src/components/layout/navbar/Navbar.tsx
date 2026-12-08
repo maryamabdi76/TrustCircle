@@ -40,27 +40,38 @@ export const Navbar = () => {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 bg-white dark:bg-gray-900 shadow-md z-50">
-      <div className="mx-auto flex items-center justify-between py-4 px-6">
-        <Link href={PATHS.LANDING.ROOT} className="flex items-center gap-1">
+    <nav className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/90">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 sm:px-8 lg:px-12">
+        <Link href={PATHS.LANDING.ROOT} className="flex items-center gap-2">
           <Logo
-            width={40}
-            height={40}
+            width={36}
+            height={36}
             fill={theme === 'dark' ? '#fff' : '#000'}
           />
-          <span className="text-2xl font-bold text-gray-800 dark:text-gray-100">
+          <span className="text-xl font-semibold tracking-tight text-slate-950 dark:text-white">
             {t('title')}
           </span>
         </Link>
 
-        <div className="flex items-center gap-2">
-          <Button variant="ghost" asChild className="px-2">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <Button
+            variant="ghost"
+            asChild
+            className="hidden px-3 text-slate-600 hover:text-emerald-700 dark:text-slate-300 md:inline-flex"
+          >
             <Link href={PATHS.BUSINESSES.ROOT}>{t('businesses')}</Link>
           </Button>
-          <Button variant="ghost" asChild className="px-2">
+          <Button
+            variant="ghost"
+            asChild
+            className="hidden px-3 text-slate-600 hover:text-emerald-700 dark:text-slate-300 md:inline-flex"
+          >
             <Link href={PATHS.REVIEWS.WRITE('new')}>{t('writeReview')}</Link>
           </Button>
 
+          <div className="md:hidden">
+            <MobileMenu />
+          </div>
           {sessionStatus === 'loading' ? (
             <Skeleton className="size-8 rounded-full" />
           ) : session ? (
@@ -117,10 +128,9 @@ export const Navbar = () => {
             </DropdownMenu>
           ) : (
             <>
-              <MobileMenu />
               <Button
                 variant="outline"
-                className="hidden md:flex w-full cursor-pointer px-2"
+                className="hidden cursor-pointer px-2 md:flex"
                 onClick={toggleLanguage}
               >
                 <ToggleLanguageIcon />
@@ -128,12 +138,16 @@ export const Navbar = () => {
               </Button>
               <Button
                 variant="outline"
-                className="hidden md:flex w-full cursor-pointer px-2"
+                className="hidden cursor-pointer px-2 md:flex"
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
               >
                 <ToggleThemeIcon />
               </Button>
-              <Button className="hidden md:flex" variant="outline" asChild>
+              <Button
+                className="hidden rounded-full px-4 md:flex"
+                variant="outline"
+                asChild
+              >
                 <Link href={PATHS.SIGNIN.ROOT}>{t('loginRegister')}</Link>
               </Button>
             </>

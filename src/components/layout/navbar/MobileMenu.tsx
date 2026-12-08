@@ -47,7 +47,13 @@ export const MobileMenu = () => {
           </svg>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem asChild>
+          <Link href={PATHS.BUSINESSES.ROOT}>{t('businesses')}</Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link href={PATHS.REVIEWS.WRITE('new')}>{t('writeReview')}</Link>
+        </DropdownMenuItem>
         <DropdownMenuItem>
           <Link href={PATHS.SIGNUP.ROOT}>{t('loginRegister')}</Link>
           <DropdownMenuShortcut>

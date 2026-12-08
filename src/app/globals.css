@@ -131,3 +131,12 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { min-height: 100vh; background: #f7f8f6; }
+  ::selection { background: rgb(16 185 129 / 18%); }
+  button, a, input, textarea, select { transition-property: color, background-color, border-color, box-shadow, transform, opacity; transition-duration: 160ms; }
+}
+
+.dark body { background: #020617; }
