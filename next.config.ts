@@ -1,21 +1,28 @@
+import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
-const withNextIntl = createNextIntlPlugin();
+const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: 'https' as const,
+        protocol: 'https',
         hostname: '**.public.blob.vercel-storage.com',
       },
       {
-        protocol: 'https' as const,
+        protocol: 'https',
         hostname: 'vercel-blob.com',
       },
     ],
   },
+  // next-intl aliases next-intl/config via Turbopack; Next 16 uses
+  // top-level turbopack (not experimental.turbo). Keep an explicit alias.
+  turbopack: {
+    resolveAlias: {
+      'next-intl/config': './src/i18n/request.ts',
+    },
+  },
 };
 
-module.exports = withNextIntl(nextConfig);
+export default withNextIntl(nextConfig);
