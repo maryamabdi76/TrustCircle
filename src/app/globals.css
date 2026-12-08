@@ -181,6 +181,21 @@
 .trust-float-d { animation: trust-float-b 8s ease-in-out infinite reverse; }
 .trust-core { animation: trust-core-glow 5s ease-in-out infinite; }
 
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-transition { animation: page-enter 420ms cubic-bezier(.2,.7,.25,1) both; }
+.surface-lift { transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease; }
+.surface-lift:hover { transform: translateY(-3px); box-shadow: 0 18px 48px rgba(24,36,54,.09); }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition { animation: none; }
+  .surface-lift { transition: none; }
+  .surface-lift:hover { transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .trust-orbit, .trust-float, .trust-core { animation: none !important; }
 }

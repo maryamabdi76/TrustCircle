@@ -28,8 +28,8 @@ export function ReviewCard({ review }: ReviewCardProps) {
   const locale = useLocale();
 
   return (
-    <Card key={review.id}>
-      <CardHeader>
+    <Card className="surface-lift overflow-hidden border-[#e7dfd2] dark:border-slate-800" key={review.id}>
+      <CardHeader className="pb-4">
         <div className="flex items-center justify-between">
           <div className="flex flex-col gap-2">
             <div className="flex">
@@ -38,7 +38,7 @@ export function ReviewCard({ review }: ReviewCardProps) {
                   key={i}
                   className={`w-4 h-4 ${
                     i < review.rating
-                      ? 'text-primary fill-primary'
+                      ? 'fill-[#ff775e] text-[#ff775e]'
                       : 'text-muted'
                   }`}
                 />
@@ -47,20 +47,20 @@ export function ReviewCard({ review }: ReviewCardProps) {
             <h4 className="font-semibold">
               {review.title}{' '}
               {!!review.verifiedPurchase && (
-                <Badge variant="secondary" color="green">
+              <Badge variant="secondary" className="ms-2 rounded-full bg-[#eef4ef] text-xs text-[#375d47] dark:bg-emerald-950 dark:text-emerald-300">
                   {t('verifiedPurchase')}
                 </Badge>
               )}
             </h4>
           </div>
-          <span className="text-sm text-muted-foreground">
+          <span className="shrink-0 text-xs text-muted-foreground">
             {new Date(review.createdAt).toLocaleDateString()}
           </span>
         </div>
       </CardHeader>
       <CardContent>
-        <p className="mb-4" dir={locale === 'fa' ? 'rtl' : 'ltr'}>
-          <span className="text-gray-500">{review.authorName}: </span>
+        <p className="mb-5 text-sm leading-7 text-foreground/85" dir={locale === 'fa' ? 'rtl' : 'ltr'}>
+          <span className="font-medium text-muted-foreground">{review.authorName}: </span>
           {review.content}
         </p>
 
@@ -76,7 +76,7 @@ export function ReviewCard({ review }: ReviewCardProps) {
                     key={index}
                     images={review.images || []}
                     initialIndex={index}
-                    className={`relative aspect-square rounded-md overflow-hidden border cursor-pointer hover:opacity-90 transition-opacity ${
+                      className={`relative aspect-square overflow-hidden rounded-xl border cursor-pointer hover:opacity-90 transition-opacity ${
                       hasMoreImages ? 'relative' : ''
                     }`}
                   >
@@ -101,7 +101,7 @@ export function ReviewCard({ review }: ReviewCardProps) {
           </div>
         )}
 
-        <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-[#eee8df] pt-4 md:flex-row dark:border-slate-800">
           <div className="flex items-center gap-2">
             <Button variant="outline" size="sm">
               <ThumbsUp className="w-4 h-4 mr-1" />

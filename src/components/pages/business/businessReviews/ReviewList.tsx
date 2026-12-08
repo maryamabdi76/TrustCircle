@@ -31,8 +31,8 @@ export function ReviewList({ businessId }: ReviewListProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h3 className="text-xl font-semibold">{t('reviews')}</h3>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div><p className="text-xs font-semibold uppercase tracking-[.18em] text-[#c74f3c]">Community</p><h3 className="mt-1 text-xl font-semibold tracking-tight">{t('reviews')}</h3></div>
         <Select defaultValue="recent">
           <SelectTrigger className="w-[180px]">
             <SelectValue placeholder={t('sortBy')} />
@@ -65,7 +65,7 @@ export function ReviewList({ businessId }: ReviewListProps) {
         </div>
       ) : (
         <Card>
-          <CardContent className="flex flex-col items-center justify-center py-12">
+          <CardContent className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#d9cdbb] py-12">
             <p className="text-lg mb-4 text-center">{t('noReviews')}</p>
             <Button asChild>
               <Link href={PATHS.REVIEWS.WRITE(businessId)}>

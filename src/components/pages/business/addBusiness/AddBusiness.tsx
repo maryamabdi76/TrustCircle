@@ -48,15 +48,21 @@ export const AddBusiness = () => {
   } = useAddBusiness();
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <Card className="max-w-2xl mx-auto">
-        <CardHeader>
-          <CardTitle>{t('addNewBusiness')}</CardTitle>
+    <div className="mx-auto min-h-[75vh] max-w-7xl px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+      <div className="mx-auto max-w-3xl">
+        <div className="mb-8">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[.2em] text-[#c74f3c]">TrustCircle / {t('addNewBusiness')}</p>
+          <h1 className="text-3xl font-semibold tracking-[-.04em] sm:text-4xl">{t('addNewBusiness')}</h1>
+          <p className="mt-3 max-w-xl text-base leading-7 text-muted-foreground">{t('addNewBusinessDescription')}</p>
+        </div>
+      <Card className="page-transition overflow-hidden rounded-[1.75rem] border-[#e7dfd2] shadow-[0_20px_60px_rgba(24,36,54,.06)] dark:border-slate-800">
+        <CardHeader className="border-b border-[#e7dfd2] bg-[#fffaf2] px-6 py-6 dark:border-slate-800 dark:bg-white/[0.03] sm:px-8">
+          <CardTitle className="text-xl">{t('addBusiness')}</CardTitle>
           <CardDescription>{t('addNewBusinessDescription')}</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
-            <form onSubmit={handleSubmit} className="space-y-8">
+            <form onSubmit={handleSubmit} className="space-y-7">
               <FormField
                 control={control}
                 name="name"
@@ -141,12 +147,12 @@ export const AddBusiness = () => {
                 )}
               />
 
-              <CardFooter>
+              <CardFooter className="px-0 pb-0 pt-3">
                 {/* Submit Button or Auth Prompt */}
                 {session ? (
                   <Button
                     type="submit"
-                    className="w-full py-6 text-lg"
+                    className="h-12 w-full rounded-xl bg-[#182436] text-base text-white hover:bg-[#26374e] dark:bg-[#ff775e] dark:text-[#182436]"
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? (
@@ -166,6 +172,7 @@ export const AddBusiness = () => {
           </Form>
         </CardContent>
       </Card>
+      </div>
     </div>
   );
 };

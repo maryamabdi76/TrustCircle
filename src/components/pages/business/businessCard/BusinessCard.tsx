@@ -1,7 +1,7 @@
 'use client';
 
 import { ExternalLink } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useMemo } from 'react';
@@ -18,6 +18,7 @@ import { categories } from '@/data/categories';
 import type { IBusiness } from '@/interfaces/business';
 export default function BusinessCard({ business }: { business: IBusiness }) {
   const t = useTranslations('Business');
+  const locale = useLocale();
   const category = useMemo(
     () => categories.find((category) => category.name === business.category),
     [business.category]
@@ -45,7 +46,7 @@ export default function BusinessCard({ business }: { business: IBusiness }) {
                 {business.name}
               </h3>
               <Badge variant="secondary" className="text-xs w-fit">
-                {category?.nameFA}
+                {locale === 'fa' ? category?.nameFA : category?.name}
               </Badge>
             </div>
 

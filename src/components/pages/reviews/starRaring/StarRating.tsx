@@ -36,7 +36,8 @@ export function StarRating<T extends FieldValues>({
         {[1, 2, 3, 4, 5].map((star) => (
           <button
             key={star}
-            title="star"
+              title={`${star} / 5`}
+              aria-label={`${star} / 5`}
             type="button"
             disabled={disabled}
             className={clsx(
@@ -50,7 +51,7 @@ export function StarRating<T extends FieldValues>({
             <Star
               className={`w-12 h-12 transition-all ${
                 star <= (hoveredRating || field.value)
-                  ? 'text-primary fill-primary'
+                  ? 'text-[#ff775e] fill-[#ff775e]'
                   : 'text-gray-400 dark:text-gray-600 stroke-[1.5px]'
               }`}
             />

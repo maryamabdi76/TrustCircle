@@ -1,7 +1,7 @@
 'use client';
 
 import { Globe, Search, Star, X } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 
@@ -22,6 +22,7 @@ import { categories } from '@/data/categories';
 
 export default function BusinessFilters({ className }: { className?: string }) {
   const t = useTranslations('Business');
+  const locale = useLocale();
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -100,7 +101,7 @@ export default function BusinessFilters({ className }: { className?: string }) {
               <SelectItem value="all">{t('allCategories')}</SelectItem>
               {categories.map((category) => (
                 <SelectItem key={category.name} value={category.name}>
-                  {category.nameFA}
+                  {locale === 'fa' ? category.nameFA : category.name}
                 </SelectItem>
               ))}
             </SelectContent>

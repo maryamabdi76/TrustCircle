@@ -1,4 +1,5 @@
 import { Star } from 'lucide-react';
+import { useLocale } from 'next-intl';
 import Image from 'next/image';
 
 import { InstagramLink } from '@/components/common/instagramLink/InstagramLink';
@@ -14,17 +15,20 @@ interface BusinessPreviewProps {
 }
 
 export function BusinessPreview({ business, className }: BusinessPreviewProps) {
+  const locale = useLocale();
   const businessCategory =
-    categories.find((c) => c.name === business.category)?.nameFA ||
+    (locale === 'fa'
+      ? categories.find((c) => c.name === business.category)?.nameFA
+      : categories.find((c) => c.name === business.category)?.name) ||
     business.category;
 
   return (
     <Card
-      className={`overflow-hidden shadow-lg transition-all hover:shadow-xl ${className}`}
+      className={`surface-lift overflow-hidden rounded-2xl border-[#e7dfd2] shadow-sm dark:border-slate-800 ${className ?? ''}`}
     >
       <CardContent className="p-6">
-        <div className="flex items-start gap-6">
-          <div className="relative w-24 h-24 rounded-lg overflow-hidden flex-shrink-0 bg-muted">
+        <div className="flex items-start gap-5">
+          <div className="relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-2xl bg-[#f7f3ea] sm:h-24 sm:w-24">
             <Image
               src={business.logo || '/placeholder.svg?height=96&width=96'}
               alt={business.name}
@@ -34,12 +38,12 @@ export function BusinessPreview({ business, className }: BusinessPreviewProps) {
             />
           </div>
           <div className="flex-grow min-w-0">
-            <h2 className="text-2xl font-semibold truncate mb-2">
+            <h2 className="mb-2 truncate text-xl font-semibold tracking-tight sm:text-2xl">
               {business.name}
             </h2>
             <div className="flex items-center gap-4 mb-3">
               <div className="flex items-center gap-2 py-1">
-                <Star className="w-4 h-4 text-primary fill-primary mr-1" />
+                <Star className="me-1 h-4 w-4 fill-[#ff775e] text-[#ff775e]" />
                 <span className="font-medium">
                   {business.score?.toFixed(1)}
                 </span>

@@ -52,6 +52,11 @@ export default function WriteReview() {
   return (
     <div className="min-h-[75vh] bg-[#f7f3ea] px-4 py-10 dark:bg-[#111a28] md:px-8 md:py-14">
       <div className="mx-auto max-w-3xl space-y-6">
+        <div className="page-transition pb-1">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[.2em] text-[#c74f3c]">TrustCircle / {t('writeReview')}</p>
+          <h1 className="text-3xl font-semibold tracking-[-.04em] sm:text-4xl">{t('writeReview')}</h1>
+          <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">{t('shareYourExperience')}</p>
+        </div>
         {business ? (
           <BusinessPreview business={business} />
         ) : (
@@ -65,14 +70,14 @@ export default function WriteReview() {
           </div>
         )}
 
-        <Card className="overflow-hidden rounded-3xl border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <CardHeader className="border-b border-slate-100 bg-white px-6 py-6 dark:border-slate-800 dark:bg-slate-900 sm:px-8">
-            <CardTitle className="text-2xl">{t('writeReview')}</CardTitle>
+        <Card className="page-transition overflow-hidden rounded-3xl border-[#e7dfd2] bg-white shadow-[0_20px_60px_rgba(24,36,54,.05)] dark:border-slate-800 dark:bg-slate-900">
+          <CardHeader className="border-b border-[#e7dfd2] bg-[#fffaf2] px-6 py-6 dark:border-slate-800 dark:bg-white/[0.03] sm:px-8">
+            <CardTitle className="text-xl">{t('writeReview')}</CardTitle>
             <CardDescription>{t('shareYourExperience')}</CardDescription>
           </CardHeader>
           <CardContent className="p-6 sm:p-8">
             <Form {...form}>
-              <form onSubmit={handleSubmit} className="space-y-8">
+              <form onSubmit={handleSubmit} className="space-y-7">
                 {/* Star Rating Field */}
                 <FormField
                   control={control}
@@ -167,7 +172,7 @@ export default function WriteReview() {
                 {session ? (
                   <Button
                     type="submit"
-                    className="w-full py-6 text-lg"
+                    className="h-12 w-full rounded-xl bg-[#182436] text-base text-white hover:bg-[#26374e] dark:bg-[#ff775e] dark:text-[#182436]"
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? (

@@ -1,7 +1,7 @@
 'use client';
 
 import { Star } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
@@ -21,25 +21,26 @@ import { BusinessDetailSkeleton } from './BusinessDetailSkeleton';
 
 export default function BusinessDetail() {
   const t = useTranslations('BusinessDetail');
+  const locale = useLocale();
   const params = useParams();
   const { data, isPending } = useGetBusinessById(params.id as string);
   const business = data?.data;
 
   if (isPending) return <BusinessDetailSkeleton />;
-  if (!business) return <div>{t('businessNotFound')}</div>;
+  if (!business) return <div className="rounded-2xl border border-dashed border-[#d9cdbb] px-6 py-20 text-center text-muted-foreground">{t('businessNotFound')}</div>;
 
+  const category = categories.find((c) => c.name === business.category);
   const businessCategory =
-    categories.find((c) => c.name === business.category)?.nameFA ||
-    business.category;
+    (locale === 'fa' ? category?.nameFA : category?.name) || business.category;
 
   return (
     <>
       {/* Header Section */}
-      <Card className="overflow-hidden rounded-3xl border-[#e7dfd2] shadow-sm dark:border-slate-800">
+      <Card className="page-transition overflow-hidden rounded-[2rem] border-[#e7dfd2] shadow-[0_20px_60px_rgba(24,36,54,.06)] dark:border-slate-800">
         <CardContent className="p-6 sm:p-9">
           <div className="pt-4">
             <div className="flex flex-col md:flex-row justify-between items-start gap-6">
-              <div className="flex gap-4">
+                <div className="flex gap-4 sm:gap-6">
                 {/* Business Logo */}
                 <div className="relative mt-2 size-28 shrink-0 overflow-hidden rounded-2xl bg-[#f7f3ea] ring-1 ring-[#e7dfd2] dark:ring-slate-700">
                   <Image
@@ -116,7 +117,7 @@ export default function BusinessDetail() {
       <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
         {/* Sidebar */}
         <div className="flex flex-col gap-4">
-          <Card className="rounded-2xl border-[#e7dfd2] shadow-sm dark:border-slate-800">
+          <Card className="surface-lift rounded-2xl border-[#e7dfd2] shadow-sm dark:border-slate-800">
             <CardHeader>
               <CardTitle>{t('ratingDistribution')}</CardTitle>
             </CardHeader>

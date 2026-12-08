@@ -29,7 +29,7 @@ export const MobileMenu = () => {
       <DropdownMenuTrigger asChild>
         <Button
           variant="outline"
-          className="md:hidden text-gray-700 hover:text-primary px-2"
+          className="h-10 w-10 rounded-full border-[#e7dfd2] bg-white/70 text-[#182436] hover:border-[#ffad91] hover:bg-[#fff0eb] hover:text-[#c74f3c] dark:border-slate-700 dark:bg-white/[0.04] dark:text-white"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
