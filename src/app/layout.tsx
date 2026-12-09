@@ -60,6 +60,7 @@ export default async function RootLayout({
         className={cn('font-sans antialiased bg-background text-foreground', {
           [iranYekanFont.className]: locale === 'fa',
         })}
+        suppressHydrationWarning
       >
         <ClientProvider>
           <NextIntlClientProvider messages={messages}>
